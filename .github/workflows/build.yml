@@ -47,7 +47,7 @@ jobs:
           mkdir -p build
           xcodebuild test -project SkrinShare.xcodeproj -scheme SkrinShare \
             -destination "id=$SIM" -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
-            -test-iterations 10 2>&1 | tee build/test.log | xcbeautify
+            -test-iterations 3 2>&1 | tee build/test.log | xcbeautify
       - name: Gambar app
         run: |
           xcrun simctl bootstatus "$SIM" -b

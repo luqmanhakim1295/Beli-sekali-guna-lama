@@ -19,6 +19,13 @@ struct ContentView: View {
                     BroadcastButton()
                         .frame(width: 88, height: 88)
                         .background(info == nil ? Color.blue : Color.red, in: Circle())
+                        .overlay {
+                            Image(systemName: info == nil ? "play.fill" : "stop.fill")
+                                .font(.system(size: 34))
+                                .foregroundStyle(.white)
+                                .allowsHitTesting(false)
+                                .accessibilityHidden(true)
+                        }
                     Text(info == nil ? "Tekan untuk mula" : "Tekan untuk berhenti")
                         .font(.headline)
                 }

@@ -8,7 +8,8 @@ struct BroadcastButton: UIViewRepresentable {
         picker.preferredExtension = Self.extensionID
         picker.showsMicrophoneButton = false
         if let button = picker.subviews.compactMap({ $0 as? UIButton }).first {
-            button.imageView?.tintColor = .white
+            // Ikon Apple tidak konsisten antara versi iOS; ContentView melukis ikon sendiri.
+            button.imageView?.tintColor = .clear
             button.accessibilityLabel = "Mula atau henti share skrin"
         }
         return picker
