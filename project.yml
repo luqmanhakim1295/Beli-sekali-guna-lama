@@ -1,0 +1,78 @@
+name: SkrinShare
+options:
+  bundleIdPrefix: my.skrinshare
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  SkrinShare:
+    type: application
+    platform: iOS
+    sources: [App, Shared/ServerInfo.swift]
+    dependencies:
+      - target: Broadcast
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: my.skrinshare.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: SkrinShare
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSLocalNetworkUsageDescription: Untuk hantar skrin ke phone lain dalam WiFi yang sama.
+        # App hanya bercakap dengan extension sendiri di 127.0.0.1.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+  Broadcast:
+    type: app-extension
+    platform: iOS
+    sources: [Broadcast, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: my.skrinshare.app.broadcast
+    info:
+      path: Broadcast/Info.plist
+      properties:
+        CFBundleDisplayName: SkrinShare
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSLocalNetworkUsageDescription: Untuk hantar skrin ke phone lain dalam WiFi yang sama.
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+          RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer
+  Tests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+      - Shared/ServerInfo.swift
+      - Shared/FrameStore.swift
+      - Shared/FrameEncoder.swift
+      - Shared/ScreenServer.swift
+    dependencies:
+      - target: SkrinShare
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  SkrinShare:
+    build:
+      targets:
+        SkrinShare: all
+    test:
+      targets: [Tests]

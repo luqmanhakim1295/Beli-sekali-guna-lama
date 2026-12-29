@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SkrinShare</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#fff;font:17px/1.45 system-ui,sans-serif}
+[hidden]{display:none!important}
+#login{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+#login h1{margin:0;font-size:28px}
+#login p{margin:0;color:#b8bcc6}
+#login #error{color:#ff9d94;min-height:1.45em}
+#pin{width:240px;padding:14px;font:600 30px ui-monospace,monospace;letter-spacing:.2em;text-align:center;color:#fff;background:#1a1c22;border:2px solid #6b7180;border-radius:14px}
+button{font:600 16px system-ui,sans-serif;color:#fff;background:#23262e;border:0;border-radius:12px;min-height:48px;padding:0 18px}
+#login button{width:240px;background:#0b62d6}
+button:focus-visible,#pin:focus-visible{outline:3px solid #7db4ff;outline-offset:2px}
+#view{position:fixed;inset:0}
+canvas{width:100%;height:100%;object-fit:contain;display:block}
+#bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#000c)}
+#note{position:absolute;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:8px 16px;border-radius:12px;background:#23262eee;text-align:center}
+</style>
+</head>
+<body>
+<form id="login">
+  <h1>SkrinShare</h1>
+  <p>Masukkan PIN yang tertera di iPhone.</p>
+  <input id="pin" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" required aria-label="PIN 6 digit">
+  <button>Tengok skrin</button>
+  <p id="error" role="alert"></p>
+</form>
+<main id="view" hidden>
+  <canvas id="screen" width="9" height="16" role="img" aria-label="Skrin iPhone"></canvas>
+  <div id="note" role="status">Menyambung…</div>
+  <div id="bar">
+    <button id="quality" type="button"></button>
+    <button id="full" type="button">Skrin penuh</button>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const canvas = $('screen'), ctx = canvas.getContext('2d');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let pin = '', quality = 2, running = false;
+
+function note(text) { $('note').textContent = text; $('note').hidden = !text; }
+
+function showLogin(message) {
+  running = false;
+  $('view').hidden = true;
+  $('login').hidden = false;
+  $('error').textContent = message;
+  $('pin').value = '';
+}
+
+async function draw(blob) {
+  const image = await createImageBitmap(blob);
+  if (canvas.width !== image.width || canvas.height !== image.height) {
+    canvas.width = image.width;
+    canvas.height = image.height;
+  }
+  ctx.drawImage(image, 0, 0);
+  image.close();
+}
+
+// Satu permintaan pada satu masa: rangkaian perlahan hanya melangkau frame, tidak menambah lag.
+async function watch() {
+  if (running) return;
+  running = true;
+  $('login').hidden = true;
+  $('view').hidden = false;
+  note('Menyambung…');
+  let after = 0;
+  while (running) {
+    const started = performance.now();
+    try {
+      const res = await fetch(`/frame?after=${after}&q=${quality}`, {
+        headers: {'X-PIN': pin}, cache: 'no-store', signal: AbortSignal.timeout(15000)
+      });
+      if (res.status === 401) return showLogin('PIN salah atau sudah bertukar.');
+      if (res.status === 429) return showLogin('Terlalu banyak cubaan. Tunggu 1 minit.');
+      if (res.status === 200) {
+        const seq = Number(res.headers.get('X-Seq'));
+        await draw(await res.blob());
+        after = seq;
+        note('');
+      } else if (res.status === 204) {
+        if (!after) note('Menunggu gambar dari iPhone…');
+      } else {
+        throw new Error(res.status);
+      }
+    } catch {
+      note('Sambungan terputus. Mencuba semula…');
+      after = 0;
+      await sleep(1500);
+    }
+    await sleep(Math.max(0, 33 - (performance.now() - started)));
+  }
+}
+
+function showQuality() { $('quality').textContent = quality === 2 ? 'Mod: Jelas' : 'Mod: Lancar'; }
+
+$('login').onsubmit = e => { e.preventDefault(); pin = $('pin').value; watch(); };
+$('quality').onclick = () => { quality = 3 - quality; showQuality(); };
+$('full').onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.().catch(() => {});
+};
+document.onfullscreenchange = () => {
+  $('full').textContent = document.fullscreenElement ? 'Keluar skrin penuh' : 'Skrin penuh';
+};
+canvas.onclick = () => { $('bar').hidden = !$('bar').hidden; };
+
+function fromLink() {
+  const given = location.hash.slice(1);
+  if (!/^\d{6}$/.test(given)) return;
+  history.replaceState(null, '', '/');
+  pin = given;
+  watch();
+}
+addEventListener('hashchange', fromLink);
+showQuality();
+fromLink();
+</script>
+</body>
+</html>
