@@ -10,9 +10,15 @@ enum StatusClient {
     }()
 
     static func fetch(port: UInt16 = ServerInfo.port) async -> ServerInfo? {
+        try? await load(port: port)
+    }
+
+    static func load(port: UInt16) async throws -> ServerInfo {
         let url = URL(string: "http://127.0.0.1:\(port)/local/info")!
-        guard let (data, response) = try? await session.data(from: url),
-              (response as? HTTPURLResponse)?.statusCode == 200 else { return nil }
-        return try? JSONDecoder().decode(ServerInfo.self, from: data)
+        let (data, response) = try await session.data(from: url)
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else {
+            throw URLError(.badServerResponse)
+        }
+        return try JSONDecoder().decode(ServerInfo.self, from: data)
     }
 }

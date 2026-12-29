@@ -44,8 +44,10 @@ jobs:
           set -o pipefail
           SIM=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name|startswith("iPhone"))][-1].udid')
           echo "SIM=$SIM" >> "$GITHUB_ENV"
+          mkdir -p build
           xcodebuild test -project SkrinShare.xcodeproj -scheme SkrinShare \
-            -destination "id=$SIM" -derivedDataPath build CODE_SIGNING_ALLOWED=NO | xcbeautify
+            -destination "id=$SIM" -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
+            -test-iterations 10 2>&1 | tee build/test.log | xcbeautify
       - name: Gambar app
         run: |
           xcrun simctl bootstatus "$SIM" -b
@@ -54,8 +56,10 @@ jobs:
           sleep 8
           xcrun simctl io "$SIM" screenshot build/app.png
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: gambar-app
           path: |
             build/app.png
+            build/test.log
             /tmp/skrinshare-live.png

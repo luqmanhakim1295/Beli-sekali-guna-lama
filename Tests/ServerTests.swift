@@ -40,9 +40,15 @@ final class ServerTests: XCTestCase {
     }
 
     func testAppReadsPINOverLoopback() async throws {
-        let info = await StatusClient.fetch(port: port)
-        XCTAssertEqual(info?.pin, "123456")
-        XCTAssertEqual(info?.viewers, 0)
+        let started = Date()
+        do {
+            let info = try await StatusClient.load(port: port)
+            print("BACAAN-PIN ok \(Date().timeIntervalSince(started))s")
+            XCTAssertEqual(info.pin, "123456")
+            XCTAssertEqual(info.viewers, 0)
+        } catch {
+            XCTFail("BACAAN-PIN gagal selepas \(Date().timeIntervalSince(started))s: \(error)")
+        }
     }
 
     func testPINIsNotGivenToOtherHosts() async throws {

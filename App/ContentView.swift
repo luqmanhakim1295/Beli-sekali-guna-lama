@@ -29,9 +29,17 @@ struct ContentView: View {
         }
         .task(id: scenePhase) {
             guard scenePhase == .active else { return }
+            var misses = 0
             while !Task.isCancelled {
                 address = LocalAddress.current()
-                info = await StatusClient.fetch()
+                if let latest = await StatusClient.fetch() {
+                    info = latest
+                    misses = 0
+                } else {
+                    // Satu bacaan lambat tidak patut membuatkan QR hilang.
+                    misses += 1
+                    if misses >= 2 { info = nil }
+                }
                 try? await Task.sleep(nanoseconds: 1_500_000_000)
             }
         }
