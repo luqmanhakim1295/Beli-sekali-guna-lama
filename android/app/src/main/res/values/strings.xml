@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SkrinShare</string>
+
+    <!-- Notification -->
+    <string name="notification_channel">Penerima skrin</string>
+    <string name="notification_title">SkrinShare sedang berjalan</string>
+    <string name="notification_text">Sedia menerima skrin iPhone</string>
+    <string name="notification_pin_title">PIN diperlukan</string>
+    <string name="notification_pin_text">PIN: %1$s</string>
+    <string name="stop_service">Henti</string>
+
+    <!-- Tabs -->
+    <string name="tab_overview">Skrin</string>
+    <string name="tab_logs">Log</string>
+    <string name="tab_settings">Tetapan</string>
+
+    <!-- Overview -->
+    <string name="server_stopped">Tekan Mula untuk terima skrin iPhone</string>
+    <string name="waiting_for_connection">Sedia. Di iPhone:</string>
+    <string name="waiting_for_playback">iPhone disambung. Menunggu gambar…</string>
+    <string name="error_starting_server">Tidak dapat bermula. Tutup app dan buka semula.</string>
+    <string name="connected_count">%d disambung</string>
+    <string name="error_label">Ralat</string>
+    <string name="stopped_label">Berhenti</string>
+    <string name="btn_start">Mula</string>
+    <string name="btn_stop">Henti</string>
+    <string name="btn_allow">Benarkan</string>
+    <string name="btn_open_settings">Buka tetapan</string>
+    <string name="local_network_label">Perlu kebenaran peranti berdekatan</string>
+    <string name="local_network_desc">Benarkan akses peranti berdekatan supaya iPhone boleh jumpa phone ini</string>
+    <string name="unknown_track">Tidak diketahui</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_pip">Tetingkap kecil</string>
+    <string name="cd_fullscreen">Skrin penuh</string>
+    <string name="cd_exit_fullscreen">Keluar skrin penuh</string>
+    <string name="cd_cover_art">Gambar album</string>
+    <string name="cd_play_pause">Main/Jeda</string>
+    <string name="cd_rewind">Undur</string>
+    <string name="cd_fast_forward">Maju</string>
+    <string name="volume_server">Kuat bunyi phone ini</string>
+    <string name="volume_client">Kuat bunyi iPhone</string>
+    <string name="volume_value">%1$d%%</string>
+    <string name="cd_download">Muat turun video</string>
+    <string name="cd_cancel_download">Batal muat turun</string>
+
+    <!-- Video download -->
+    <string name="download_saved">Disimpan di %1$s</string>
+    <string name="download_failed">Muat turun gagal</string>
+
+    <!-- Player gestures -->
+    <string name="gesture_seek_seconds">%1$d saat</string>
+    <string name="seconds_short">%1$ds</string>
+    <string name="select_playback_speed">Kelajuan main</string>
+    <string name="cd_reset_speed">Set semula kelajuan</string>
+    <string name="skip_silence">Langkau bahagian senyap</string>
+
+    <!-- Player controls -->
+    <string name="cd_back">Kembali</string>
+    <string name="cd_copy_url">Salin URL video</string>
+    <string name="cd_rotate">Pusing skrin</string>
+    <string name="cd_lock_controls">Kunci kawalan</string>
+    <string name="cd_unlock_controls">Buka kunci kawalan</string>
+    <string name="scale_best_fit">Muat skrin</string>
+    <string name="scale_stretch">Regang</string>
+    <string name="scale_crop">Potong</string>
+    <string name="scale_hundred_percent">100%</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_pin_title">Taip PIN ini di iPhone</string>
+    <string name="btn_ok">OK</string>
+
+    <!-- Logs screen -->
+    <string name="btn_export">Eksport</string>
+    <string name="btn_clear">Padam</string>
+    <string name="export_logs_chooser_title">Eksport log</string>
+
+    <!-- Settings sections -->
+    <string name="section_server">Umum</string>
+    <string name="section_connection">Sambungan</string>
+    <string name="section_display">Paparan</string>
+    <string name="section_decode">Video dan bunyi</string>
+    <string name="section_developer">Pembangun</string>
+
+    <!-- Settings: Server -->
+    <string name="setting_server_name">Nama yang keluar di iPhone</string>
+    <string name="setting_server_port">Port</string>
+    <string name="setting_auto_start">Mula secara automatik</string>
+    <string name="setting_auto_start_desc">Sedia menerima sebaik app dibuka</string>
+    <string name="setting_boot_auto_start">Mula bila phone dihidupkan</string>
+    <string name="setting_boot_auto_start_desc">Berjalan di latar selepas phone dihidupkan</string>
+    <string name="setting_run_in_background">Terus berjalan di latar</string>
+    <string name="setting_run_in_background_desc">Kekal sedia walaupun app ditutup</string>
+
+    <!-- Settings: Connection -->
+    <string name="setting_require_pin">Perlukan PIN (Beta)</string>
+    <string name="setting_require_pin_desc">Minta PIN 4 digit untuk sambungan baru. Hidupkan jika guna WiFi yang dikongsi.</string>
+    <string name="setting_allow_new_conn">Benarkan sambungan baru</string>
+    <string name="setting_allow_new_conn_desc">Sambungan lama diputuskan bila peranti lain menyambung</string>
+
+    <!-- Settings: Display -->
+    <string name="setting_idle_preview">Paparan semasa menunggu</string>
+    <string name="setting_idle_preview_desc">Tunjuk ruang video semasa menunggu sambungan</string>
+    <string name="setting_auto_fullscreen">Skrin penuh automatik</string>
+    <string name="setting_auto_fullscreen_desc">Masuk skrin penuh bila iPhone disambung</string>
+    <string name="setting_keep_screen_on">Skrin sentiasa hidup</string>
+    <string name="setting_keep_screen_on_desc">Jangan tidur semasa iPhone disambung</string>
+    <string name="setting_advertise_video">Terima video AirPlay</string>
+    <string name="setting_advertise_video_desc">Jika dimatikan, video dihantar sebagai bunyi sahaja</string>
+    <string name="setting_advertise_mirroring">Terima Screen Mirroring</string>
+    <string name="setting_advertise_mirroring_desc">Jika dimatikan, phone ini tidak keluar dalam Screen Mirroring</string>
+    <string name="setting_advertise_audio">Terima bunyi AirPlay</string>
+    <string name="setting_advertise_audio_desc">Jika dimatikan, phone ini hanya untuk Screen Mirroring</string>
+    <string name="setting_alac">Guna codec ALAC</string>
+    <string name="setting_alac_desc">Untuk muzik</string>
+    <string name="setting_aac">Guna codec AAC</string>
+    <string name="setting_aac_desc">Untuk bunyi semasa Screen Mirroring</string>
+    <string name="setting_launch_on_connect">Buka app bila disambung</string>
+    <string name="setting_launch_on_connect_desc">Tunjuk skrin sebaik iPhone menyambung</string>
+    <string name="setting_launch_on_connect_no_permission">Tekan untuk benarkan paparan di atas app lain</string>
+    <string name="setting_discovery">Boleh dijumpai melalui</string>
+    <string name="setting_discovery_all_desc">WiFi, hotspot dan rangkaian lain</string>
+    <string name="setting_discovery_usb_desc">Kabel USB (tethering) sahaja</string>
+    <string name="chip_all_networks">Semua rangkaian</string>
+    <string name="chip_usb_only">USB sahaja</string>
+    <string name="setting_resolution">Resolusi</string>
+    <string name="setting_resolution_desc">Resolusi video yang diminta daripada iPhone. Turunkan jika tersekat-sekat.</string>
+    <string name="setting_resolution_placeholder">[W]x[H]</string>
+    <string name="setting_resolution_width">Lebar</string>
+    <string name="setting_resolution_height">Tinggi</string>
+    <string name="setting_max_fps">FPS maksimum</string>
+    <string name="setting_max_fps_desc">Kadar bingkai yang diminta daripada iPhone</string>
+    <string name="setting_max_fps_placeholder">FPS</string>
+    <string name="setting_overscanned">Tambah sempadan</string>
+    <string name="setting_overscanned_desc">Untuk TV yang memotong tepi gambar</string>
+    <string name="chip_custom">Lain</string>
+    <string name="chip_device_portrait">Menegak</string>
+    <string name="chip_device_landscape">Melintang</string>
+
+    <!-- Settings: Decode -->
+    <string name="setting_h265">H.265 (HEVC)</string>
+    <string name="setting_h265_desc">Auto hanya guna H.265 pada peranti yang diketahui menyokongnya</string>
+    <string name="setting_enforce_sdr">MediaFormat.KEY_COLOR_TRANSFER</string>
+    <string name="setting_enforce_sdr_desc">Paparkan video sebagai SDR; matikan untuk benarkan HDR</string>
+    <string name="setting_sw_alac">Decoder ALAC perisian</string>
+    <string name="setting_sw_alac_desc">Guna decoder dalam app, bukan decoder sistem</string>
+    <string name="setting_sw_aac">Decoder AAC perisian</string>
+    <string name="setting_sw_aac_desc">Guna decoder dalam app, bukan decoder sistem. Cuba jika tiada bunyi.</string>
+    <string name="setting_sync_client_volume">Ikut kuat bunyi iPhone</string>
+    <string name="setting_sync_client_volume_desc">Kuat bunyi phone ini ikut iPhone</string>
+
+    <!-- Settings: Developer -->
+    <string name="setting_developer_options">Pilihan lanjutan</string>
+    <string name="setting_developer_options_desc">Tunjuk tetapan teknikal</string>
+    <string name="setting_key_allow_frame_drop">MediaFormat.KEY_ALLOW_FRAME_DROP</string>
+    <string name="setting_key_allow_frame_drop_desc">Allow video decoders to drop frames internally to keep up on Android 10+</string>
+    <string name="setting_realtime_decoder_priority">MediaFormat.KEY_PRIORITY</string>
+    <string name="setting_realtime_decoder_priority_desc">Request real-time scheduling for audio decoder</string>
+    <string name="setting_operating_rate">MediaFormat.KEY_OPERATING_RATE</string>
+    <string name="setting_operating_rate_desc">Request maximum operating rate from decoder</string>
+    <string name="chip_auto">Auto</string>
+    <string name="chip_on">Hidup</string>
+    <string name="chip_off">Mati</string>
+    <string name="setting_low_latency">Low latency</string>
+    <string name="setting_low_latency_desc">Use low-latency audio decoding for output; this uses more power and CPU</string>
+    <string name="setting_scheduled_output_buffer_release">Aligned frame pacing</string>
+    <string name="setting_scheduled_output_buffer_release_desc">Schedule each decoded frame to the VSYNC matching its presentation timestamp</string>
+    <string name="setting_audio_delay">Override audio delay</string>
+    <string name="setting_audio_delay_desc">Set a custom audio latency reported to sender</string>
+    <string name="audio_delay_value">%dms</string>
+    <string name="setting_audio_auto_buffer">Automatic software audio buffer size</string>
+    <string name="setting_audio_auto_buffer_desc">Adaptively tune the software audio buffer according to network conditions and device performance; slider adjusts how much jitter the buffer can absorb</string>
+    <string name="audio_adaptive_value">%1$d%% (%2$s)</string>
+    <string-array name="audio_adaptive_step_names">
+        <item>Lowest Latency</item>
+        <item>Lower Latency</item>
+        <item>Balanced</item>
+        <item>Better Stability</item>
+        <item>Best Stability</item>
+    </string-array>
+    <string name="setting_audio_cushion_ms">Software audio buffer (ms)</string>
+    <string name="setting_audio_cushion_ms_desc">Buffer to absorb network and decoder jitter: shorter duration means lower latency; longer duration means fewer glitches</string>
+    <string name="setting_oboe_buffer_frames">Hardware output buffer (frames)</string>
+    <string name="setting_oboe_buffer_frames_desc">Stream buffer between this app and the audio device to absorb CPU scheduling jitter only. Keep at 0 for automatic sizing.</string>
+    <string name="setting_debug_overlay">Show debug overlay</string>
+    <string name="setting_debug_overlay_desc">Overlay stream stats on video: codec, FPS, bitrate, jitter, frames, drops</string>
+    <string name="setting_benchmark_log">Enable debug logging</string>
+    <string name="setting_benchmark_log_desc">Log stream stats to logcat: codec, FPS, bitrate, jitter, frames, drops</string>
+
+    <!-- Debug overlay -->
+    <string name="debug_section_video">Video</string>
+    <string name="debug_section_audio">Audio</string>
+    <string name="debug_section_network">Network</string>
+    <string name="debug_video">%1$s %2$s</string>
+    <string name="debug_fps_bitrate">FPS: %1$d  Bitrate: %2$s</string>
+    <string name="debug_frames_drops">Frames: %1$d  Drops: %2$d</string>
+    <string name="debug_jitter">Jitter: %1$s</string>
+    <string name="debug_audio">%1$s  Receiver: %2$d%%  Sender: %3$d%%</string>
+    <string name="debug_audio_buffer">Buffer: %1$d ms (tgt: %2$d ms)</string>
+    <string name="debug_audio_glitch">Glitch: trim=%1$d drop=%2$d sil=%3$d ur=%4$d xrun=%5$d</string>
+    <string name="debug_audio_decode">Decode: %1$s</string>
+    <string name="debug_clients">Senders: %1$d</string>
+
+    <!-- SkrinShare -->
+    <string name="step_wifi">Sambung ke WiFi yang sama (atau hotspot phone ini)</string>
+    <string name="step_control">Swipe turun dari bucu kanan atas</string>
+    <string name="step_pick">Tekan Screen Mirroring, pilih “%1$s”</string>
+    <string name="credits">SkrinShare %1$s, berdasarkan AirPlay Server oleh jqssun dan UxPlay. Lesen GPL-3.0, tanpa jaminan.\nKod: github.com/luqmanhakim1295/Beli-sekali-guna-lama</string>
+</resources>

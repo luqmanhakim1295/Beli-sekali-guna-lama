@@ -1,6 +1,7 @@
-name: Build IPA
+name: iPhone
 on:
   push:
+    paths: ['App/**', 'Broadcast/**', 'Shared/**', 'Tests/**', project.yml, .github/workflows/build.yml]
   workflow_dispatch:
 permissions:
   contents: read
