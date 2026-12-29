@@ -56,4 +56,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: gambar-app
-          path: build/app.png
+          path: |
+            build/app.png
+            /tmp/skrinshare-live.png
