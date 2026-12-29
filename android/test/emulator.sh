@@ -1,18 +1,26 @@
 #!/bin/bash
 # Pasang APK dalam emulator dan semak app sedia menerima Screen Mirroring.
-# Tanpa argumen kedua, emulator baru dihidupkan.
 set -euo pipefail
 APK=$1; PKG=my.skrinshare
 PATH=$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH
 mkdir -p out
-trap 'adb logcat -d > out/logcat.txt || true' EXIT
+trap 'timeout 20 adb logcat -d > out/logcat.txt || true; timeout 20 adb emu kill || true' EXIT
+export ANDROID_AVD_HOME=$PWD/out/avd
+mkdir -p "$ANDROID_AVD_HOME"
 
 echo no | avdmanager create avd -f -n uji -k "system-images;android-35;google_apis;x86_64" -d pixel_6 > /dev/null
 emulator -avd uji -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > out/emulator.txt 2>&1 &
-timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'
+EMU=$!
+for _ in $(seq 120); do
+  kill -0 $EMU 2>/dev/null || { cat out/emulator.txt; exit 1; }
+  [ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break
+  sleep 2
+done
+[ "$(timeout 5 adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]
+echo "Emulator sedia"
 
-adb install -g "$APK"
-adb shell am start -W -n $PKG/io.github.jqssun.airplay.MainActivity
+timeout 120 adb install -g "$APK"
+timeout 60 adb shell am start -W -n $PKG/io.github.jqssun.airplay.MainActivity
 adb forward tcp:17000 tcp:7000
 for _ in $(seq 30); do
   curl -sf -m 3 http://127.0.0.1:17000/info -o out/info.plist && break
